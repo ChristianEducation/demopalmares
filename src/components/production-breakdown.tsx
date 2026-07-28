@@ -22,6 +22,7 @@ interface ProductionBreakdownProps {
   turnTimes: Record<TurnId, string>;
   title?: string;
   noun?: string;
+  defaultMode?: ViewMode;
 }
 
 const modes: { id: ViewMode; label: string; icon: typeof BarChart3 }[] = [
@@ -39,8 +40,9 @@ export function ProductionBreakdown({
   turnTimes,
   title = "Consolidado operativo",
   noun = "almuerzos",
+  defaultMode = "general",
 }: ProductionBreakdownProps) {
-  const [mode, setMode] = useState<ViewMode>("general");
+  const [mode, setMode] = useState<ViewMode>(defaultMode);
   const enriched = useMemo(
     () =>
       reservations.flatMap((reservation) => {
@@ -67,7 +69,7 @@ export function ProductionBreakdown({
     enriched.filter((item) => item.assignment.turn.id === turnId).length;
 
   return (
-    <section className="surface mt-7 rounded-[1.5rem] p-4 sm:p-6" aria-labelledby="breakdown-title">
+    <section className="surface mt-7 rounded-xl p-4 sm:p-6" aria-labelledby="breakdown-title">
       <div className="flex flex-col gap-4 border-b border-[var(--line)] pb-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="eyebrow mb-2">Lectura flexible</p>

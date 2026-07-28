@@ -43,7 +43,7 @@ test("recorrido Oriente, consolidación, reserva manual y cutoff", async ({ page
   await page.screenshot({ path: testInfo.outputPath("admin-oriente.png"), fullPage: true });
 
   await page.getByRole("link", { name: "Cocina", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Plan de producción" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Producción por turno" })).toBeVisible();
   await page.getByRole("button", { name: "Por curso" }).click();
   await page.getByPlaceholder("Buscar alumno o curso...").fill("Elena Esp");
   await expect(page.getByText("Elena Espinoza Vera", { exact: true })).toBeVisible();
@@ -58,11 +58,9 @@ test("recorrido Oriente, consolidación, reserva manual y cutoff", async ({ page
   await expect(centralFifth).toHaveValue("turno-2");
   await expect(page.locator('input[value="Fideos con salsa boloñesa"]')).toBeVisible();
 
-  await page.getByRole("link", { name: "Mis casinos" }).click();
-  const orienteCard = page.getByRole("article").filter({ hasText: "Palmares Oriente" });
-  await expect(orienteCard.getByText("Turno 1 · 12:15", { exact: true })).toBeVisible();
-  await orienteCard.getByRole("link", { name: "Ver operación" }).click();
-
+  await page.getByLabel("Casino seleccionado").selectOption("palmares-oriente");
+  await expect(page).toHaveURL(/\/panel\/palmares-oriente$/);
+  await expect(page.getByRole("heading", { name: "Palmares Oriente" })).toBeVisible();
   await page.getByRole("button", { name: "Agregar reserva manual" }).click();
   const manualSection = page.getByRole("region", { name: "Nueva reserva manual" });
   await manualSection.getByLabel("Curso").selectOption("4-medio");
@@ -107,7 +105,7 @@ test("apoderado elige Central y recibe exclusivamente su menú", async ({ page }
 test("layout mobile-first sin desborde", async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(baseURL);
-  await expect(page.getByRole("heading", { name: /Cada sede/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Conoce cómo funcionaría/ })).toBeVisible();
   const dimensions = await page.evaluate(() => ({
     innerWidth: window.innerWidth,
     scrollWidth: document.documentElement.scrollWidth,
@@ -156,4 +154,11 @@ test("matriz completa casino + curso → turno → horario", async ({ page }) =>
     const times = await page.locator('input[type="time"]').evaluateAll((inputs) => inputs.map((input) => input.value));
     expect(times).toEqual(expect.arrayContaining(["12:15", "13:00", "13:40"]));
   }
+});
+
+test("selector de casino cambia la sede y la ruta", async ({ page }) => {
+  await page.goto(`${baseURL}/panel/palmares-central`);
+  await page.getByLabel("Casino seleccionado").selectOption("palmares-oriente");
+  await expect(page).toHaveURL(/\/panel\/palmares-oriente$/);
+  await expect(page.getByRole("heading", { name: "Palmares Oriente" })).toBeVisible();
 });

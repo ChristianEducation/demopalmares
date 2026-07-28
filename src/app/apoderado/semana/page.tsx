@@ -67,7 +67,7 @@ export default function WeekSelectionPage() {
       <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <span className="eyebrow"><UtensilsCrossed size={15} /> {casino.name}</span>
-          <h1 className="display-font mt-3 text-[clamp(2.7rem,5vw,4.4rem)] font-medium leading-none tracking-[-0.04em]">
+          <h1 className="display-font mt-3 text-[clamp(1.8rem,4vw,2.2rem)] font-medium leading-none tracking-[-0.04em]">
             Elige formato, día y plato
           </h1>
           <p className="mt-4 mb-0 text-[var(--muted)]">
@@ -86,7 +86,7 @@ export default function WeekSelectionPage() {
         </div>
       </div>
 
-      <fieldset className="surface mb-7 rounded-[1.35rem] p-4 sm:p-5">
+      <fieldset className="surface mb-7 rounded-xl p-4 sm:p-5">
         <legend className="px-2 text-sm font-extrabold">Formato del menú</legend>
         <div className="grid gap-3 sm:grid-cols-2">
           {([
@@ -119,7 +119,7 @@ export default function WeekSelectionPage() {
             return (
               <article
                 key={date}
-                className={`rounded-[1.35rem] border p-5 transition-colors sm:p-6 ${selected ? "border-[var(--forest)] bg-[var(--forest-soft)]" : "border-[var(--line)] bg-[var(--paper)]"}`}
+                className={`rounded-xl border p-5 transition-colors sm:p-6 ${selected ? "border-[var(--forest)] bg-[var(--forest-soft)]" : "border-[var(--line)] bg-[var(--paper)]"}`}
               >
                 <div className="flex flex-col gap-3 border-b border-[color:var(--forest)]/10 pb-4 sm:flex-row sm:items-end sm:justify-between">
                   <div>
@@ -170,7 +170,7 @@ export default function WeekSelectionPage() {
           </details>
         </section>
 
-        <aside className="surface rounded-[1.5rem] p-5 xl:sticky xl:top-5" aria-label="Resumen de la reserva">
+        <aside className="surface rounded-xl p-5 xl:sticky xl:top-5" aria-label="Resumen de la reserva">
           <p className="eyebrow mb-3">Resumen</p>
           <h2 className="display-font mb-1 text-2xl font-semibold">{student.name}</h2>
           <p className="text-sm text-[var(--muted)]">{casino.name} · {course.name}</p>

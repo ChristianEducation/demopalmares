@@ -68,12 +68,12 @@ export default function PaymentPage() {
       <div className="mx-auto grid max-w-5xl items-start gap-8 lg:grid-cols-[1fr_23rem]">
         <section>
           <span className="eyebrow"><CreditCard size={15} /> Pago online — Simulación de demo</span>
-          <h1 className="display-font mt-3 text-[clamp(2.8rem,6vw,4.7rem)] font-medium leading-none tracking-[-0.045em]">Revisa antes de confirmar</h1>
+          <h1 className="display-font mt-3 text-[clamp(1.8rem,4vw,2.2rem)] font-medium leading-none tracking-[-0.045em]">Revisa antes de confirmar</h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--muted)]">
             No solicitaremos datos bancarios ni enviaremos información a una pasarela real.
           </p>
 
-          <div className="surface mt-8 overflow-hidden rounded-[1.5rem]">
+          <div className="surface mt-8 overflow-hidden rounded-xl">
             <div className="flex items-start gap-4 border-b border-[var(--line)] p-5 sm:p-7">
               <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[var(--forest-soft)] text-[var(--forest)]"><CheckCircle2 size={22} /></span>
               <div>
@@ -105,7 +105,7 @@ export default function PaymentPage() {
           {error && <p className="mt-3 rounded-xl bg-[var(--terracotta-soft)] p-3 text-sm font-bold text-[var(--terracotta)]" role="alert">{error}</p>}
         </section>
 
-        <aside className="rounded-[1.5rem] bg-[var(--forest-dark)] p-6 text-[var(--paper)] shadow-[var(--shadow-lg)] lg:sticky lg:top-5">
+        <aside className="rounded-xl bg-[var(--forest-dark)] p-6 text-[var(--paper)] shadow-[var(--shadow-lg)] lg:sticky lg:top-5">
           <p className="mb-5 text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--sage)]">Total de la reserva</p>
           <div className="flex justify-between gap-4 text-sm text-[color:var(--paper)]/76"><span>{selectedDates.length} almuerzos × {formatCLP(unitPrice)}</span><span>{formatCLP(total)}</span></div>
           <div className="my-5 h-px bg-[color:var(--paper)]/15" />

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ChefHat, Clock3, Layers3, Search, UtensilsCrossed } from "lucide-react";
 import { MetricCard, PanelHeader } from "@/components/panel-ui";
 import { ProductionBreakdown } from "@/components/production-breakdown";
+import { OptionalModules } from "@/components/optional-modules";
 import { casinos, courses, DEMO_OPERATION_DATE, students, turns } from "@/data/demo-data";
 import { formatLongDate, matchesSearch } from "@/lib/format";
 import { getCourseName, getTurnForCourse } from "@/lib/palmares-domain";
@@ -86,10 +87,11 @@ export function KitchenDashboard({ casinoId }: { casinoId: CasinoId }) {
         menuItems={menusForDate}
         rules={rules}
         turnTimes={config.turnTimes}
-        title="Plan de producción"
+        title="Producción por turno"
+        defaultMode="turno"
       />
 
-      <section className="surface mt-7 rounded-[1.5rem] p-4 sm:p-6" aria-label="Filtros de producción">
+      <section className="surface mt-7 rounded-xl p-4 sm:p-6" aria-label="Filtros de producción">
         <label className="relative block"><span className="sr-only">Buscar alumno o curso</span><Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--forest)]" size={20} /><input className="field !pl-11" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar alumno o curso..." /></label>
         <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <label><span className="sr-only">Turno</span><select className="field" value={turnFilter} onChange={(event) => setTurnFilter(event.target.value as TurnId | "all")}><option value="all">Todos los turnos</option>{turns.map((turn) => <option key={turn.id} value={turn.id}>{turn.name} · {config.turnTimes[turn.id]}</option>)}</select></label>
@@ -99,9 +101,11 @@ export function KitchenDashboard({ casinoId }: { casinoId: CasinoId }) {
         </div>
       </section>
 
+      <OptionalModules role="kitchen" />
+
       <section className="mt-5">
         <div className="mb-3 flex items-center justify-between px-1"><p className="mb-0 text-sm font-bold text-[var(--muted)]">{filtered.length} almuerzos a preparar</p><p className="mb-0 hidden text-xs text-[var(--muted)] sm:block">Sin información financiera</p></div>
-        <div className="surface overflow-hidden rounded-[1.15rem]">
+        <div className="surface overflow-hidden rounded-lg">
           <div className="hidden grid-cols-[minmax(12rem,1.2fr)_7rem_7rem_7rem_minmax(12rem,1fr)_7rem] gap-4 border-b border-[var(--line)] bg-[oklch(96.5%_0.01_100)] px-5 py-3 text-[0.66rem] font-extrabold uppercase tracking-[0.09em] text-[var(--muted)] lg:grid"><span>Alumno</span><span>Curso</span><span>Turno</span><span>Horario</span><span>Menú</span><span>Formato</span></div>
           {filtered.length === 0 ? (
             <div className="p-10 text-center"><ChefHat className="mx-auto text-[var(--sage)]" size={36} /><h2 className="display-font mt-4 mb-2 text-2xl font-semibold">Sin producción para estos filtros</h2><p className="mb-0 text-sm text-[var(--muted)]">Selecciona otro día o cambia los filtros.</p></div>
