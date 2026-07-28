@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { MetricCard, PanelHeader } from "@/components/panel-ui";
 import { ProductionBreakdown } from "@/components/production-breakdown";
+import { OptionalModules } from "@/components/optional-modules";
 import {
   casinos,
   courses,
@@ -161,7 +162,7 @@ export function OperationsDashboard({ casinoId }: { casinoId: CasinoId }) {
 
       <section className="mt-5 grid gap-3 md:grid-cols-3" aria-label="Totales por turno">
         {byTurn.map((turn) => (
-          <article key={turn.id} className="surface flex items-center justify-between rounded-[1.15rem] p-5">
+          <article key={turn.id} className="surface flex items-center justify-between rounded-lg p-5">
             <div><p className="mb-1 text-sm font-extrabold">{turn.name}</p><p className="mb-0 text-xs text-[var(--muted)]">{turn.time}</p></div>
             <strong className="display-font text-4xl tabular-nums">{turn.count}</strong>
           </article>
@@ -179,7 +180,7 @@ export function OperationsDashboard({ casinoId }: { casinoId: CasinoId }) {
       />
 
       {manualOpen && (
-        <section className="surface page-enter mt-7 rounded-[1.5rem] p-5 sm:p-7" aria-labelledby="manual-title">
+        <section className="surface page-enter mt-7 rounded-xl p-5 sm:p-7" aria-labelledby="manual-title">
           <div className="mb-6"><p className="eyebrow mb-2">Excepción autorizada</p><h2 id="manual-title" className="display-font mb-1 text-3xl font-semibold">Nueva reserva manual</h2><p className="mb-0 text-sm text-[var(--muted)]">La opción elegida se incorpora al consolidado de Administración y Cocina.</p></div>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             <label className="grid gap-2"><span className="text-sm font-extrabold">Curso</span><select className="field" value={manualCourseId} onChange={(event) => { setManualCourseId(event.target.value); setManualStudentId(""); }}><option value="">Selecciona curso</option>{courses.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
@@ -195,7 +196,7 @@ export function OperationsDashboard({ casinoId }: { casinoId: CasinoId }) {
         </section>
       )}
 
-      <section className="surface mt-7 rounded-[1.5rem] p-4 sm:p-6" aria-label="Filtros de reservas">
+      <section className="surface mt-7 rounded-xl p-4 sm:p-6" aria-label="Filtros de reservas">
         <label className="relative block"><span className="sr-only">Buscar alumno o curso</span><Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--forest)]" size={20} /><input className="field !pl-11" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar alumno o curso..." /></label>
         <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <label><span className="sr-only">Curso</span><select className="field" value={courseFilter} onChange={(event) => setCourseFilter(event.target.value)}><option value="all">Todos los cursos</option>{courses.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
@@ -207,7 +208,7 @@ export function OperationsDashboard({ casinoId }: { casinoId: CasinoId }) {
 
       <section className="mt-5" aria-live="polite">
         <p className="mb-3 px-1 text-sm font-bold text-[var(--muted)]">{filtered.length} reservas</p>
-        <div className="surface overflow-hidden rounded-[1.15rem]">
+        <div className="surface overflow-hidden rounded-lg">
           <div className="hidden grid-cols-[minmax(12rem,1.2fr)_7rem_7rem_7rem_minmax(11rem,1fr)_6rem_7rem_7rem] gap-3 border-b border-[var(--line)] bg-[oklch(96.5%_0.01_100)] px-5 py-3 text-[0.64rem] font-extrabold uppercase tracking-[0.08em] text-[var(--muted)] xl:grid"><span>Alumno</span><span>Curso</span><span>Turno</span><span>Horario</span><span>Menú</span><span>Formato</span><span>Pago</span><span>Reserva</span></div>
           {filtered.length === 0 ? (
             <div className="p-10 text-center"><Search className="mx-auto text-[var(--sage)]" size={34} /><h2 className="display-font mt-4 mb-2 text-2xl font-semibold">Sin coincidencias</h2><p className="mb-0 text-sm text-[var(--muted)]">Cambia la búsqueda o los filtros.</p></div>
@@ -226,6 +227,8 @@ export function OperationsDashboard({ casinoId }: { casinoId: CasinoId }) {
           })}
         </div>
       </section>
+
+      <OptionalModules role="admin" />
 
       {message && <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-[60] flex -translate-x-1/2 items-center gap-3 rounded-xl bg-[var(--forest-dark)] px-5 py-4 text-sm font-bold text-[var(--paper)] shadow-[var(--shadow-lg)]" role="status"><CheckCircle2 size={19} className="text-[var(--sage)]" /> {message}</div>}
     </>
